@@ -23,7 +23,10 @@ import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -37,7 +40,7 @@ import net.prototux.aare.R
 import net.prototux.aare.media.Pill
 import net.prototux.aare.media.Placeholder
 
-/** The notification centre: the latest messages, newest first, with their actions. */
+/** The notification centre: the latest messages, newest first, with their actions; swipe one aside to clear it. */
 @Composable
 internal fun NotificationsScreen(ui: CarUiState, modifier: Modifier) {
     LaunchedEffect(Unit) { ui.unseen = 0 }
@@ -59,6 +62,13 @@ internal fun NotificationsScreen(ui: CarUiState, modifier: Modifier) {
             }
         }
         items(ui.history, key = { it.key }) { n ->
+            // Swiped aside (either way), like a phone's notification shade: off the car's list.
+            // The notification itself stays on the phone.
+            val swipe = rememberSwipeToDismissBoxState()
+            LaunchedEffect(swipe.currentValue) {
+                if (swipe.currentValue != SwipeToDismissBoxValue.Settled) ui.history.remove(n)
+            }
+            SwipeToDismissBox(swipe, backgroundContent = {}) {
             Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainer)
                 .carClickable(MaterialTheme.shapes.medium, onClick = n.open).padding(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -81,6 +91,7 @@ internal fun NotificationsScreen(ui: CarUiState, modifier: Modifier) {
                         n.actions.forEach { (label, act) -> Pill(label, selected = false, onClick = act) }
                     }
                 }
+            }
             }
         }
     }
