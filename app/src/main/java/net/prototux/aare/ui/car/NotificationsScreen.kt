@@ -62,11 +62,11 @@ internal fun NotificationsScreen(ui: CarUiState, modifier: Modifier) {
             }
         }
         items(ui.history, key = { it.key }) { n ->
-            // Swiped aside (either way), like a phone's notification shade: off the car's list.
-            // The notification itself stays on the phone.
+            // Swiped aside (either way), like a phone's notification shade: off the car's list, and
+            // off the phone too if the settings say so (n.dismissed).
             val swipe = rememberSwipeToDismissBoxState()
             LaunchedEffect(swipe.currentValue) {
-                if (swipe.currentValue != SwipeToDismissBoxValue.Settled) ui.history.remove(n)
+                if (swipe.currentValue != SwipeToDismissBoxValue.Settled && ui.history.remove(n)) n.dismissed?.invoke()
             }
             SwipeToDismissBox(swipe, backgroundContent = {}) {
             Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainer)

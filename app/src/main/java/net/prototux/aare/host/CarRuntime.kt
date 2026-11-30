@@ -890,9 +890,16 @@ class CarRuntime(
         return { ui.app(id)?.let(actions::openApp) }
     }
 
-    /** Keeps a notification (a message) for the notification centre. */
-    fun remember(title: String, text: String, icon: Bitmap?, actions: List<Pair<String, () -> Unit>>, open: (() -> Unit)? = null) {
-        ui.history.add(0, CarNotice("h${++noticeSeq}", title, text, icon, actions, open = open))
+    /**
+     * Keeps a notification (a message) for the notification centre. [phoneKey] is the phone's
+     * notification, which a swipe also clears when Settings.swipeClearsPhone is on.
+     */
+    fun remember(title: String, text: String, icon: Bitmap?, actions: List<Pair<String, () -> Unit>>, open: (() -> Unit)? = null, phoneKey: String? = null) {
+        val dismissed = phoneKey?.let { key -> {
+            if (settings.swipeClearsPhone) runCatching { net.prototux.aare.notify.CarNotificationListener.instance?.cancelNotification(key) }
+            Unit
+        } }
+        ui.history.add(0, CarNotice("h${++noticeSeq}", title, text, icon, actions, open = open, dismissed = dismissed))
         while (ui.history.size > 30) ui.history.removeAt(ui.history.lastIndex)
         if ((ui.screen as? CarScreen.App)?.appId != NOTIFICATIONS_ID) ui.unseen++
     }
