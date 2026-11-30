@@ -96,7 +96,9 @@ internal fun NotificationBell(ui: CarUiState, withClock: Boolean = false, horizo
             Clock()
             BellIcon(ui)
         }
-        val m = Modifier.clip(shape).carClickable(shape, onClick = onClick).padding(horizontal = 10.dp, vertical = 6.dp)
+        // A tinted pill, so the time and the bell read as one button and its press shows on all of it.
+        val m = Modifier.clip(shape).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .carClickable(shape, onClick = onClick).padding(horizontal = 10.dp, vertical = 6.dp)
         if (horizontal) androidx.compose.foundation.layout.Row(m, verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp)) { content() }
         else androidx.compose.foundation.layout.Column(m, horizontalAlignment = Alignment.CenterHorizontally,
