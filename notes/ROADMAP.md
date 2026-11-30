@@ -128,3 +128,10 @@ PR branches are cut from upstream `main` per feature; this file stays on
 - Request: bell button toggles the notifications → feat/bell-toggle, feat/parked-app-banner-option, feat/swipe-notifications.
 - Request: option to remove the "Not an Android Auto app" banner → feat/parked-app-banner-option, feat/swipe-notifications.
 - Request: swipe notifications away → feat/swipe-notifications (car list only, phone keeps them).
+
+## Test results, 1.6.0-test.3 (2026-11-30)
+- One icon for apps that are both: works; media keys still work. CONFIRMED.
+- Clock in bell: fits on the side bar; the press showed on the bell only → pill background added.
+- Voice search: untested (Lapin server not set up).
+- Ungoogled Maps is 26.47 → confirms the poe/pqg lookup bug in nl-morphe-patches.
+- Swipe: setting "Swiping also clears it on the phone", default off (car list only).
