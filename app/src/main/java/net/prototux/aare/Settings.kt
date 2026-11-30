@@ -537,6 +537,11 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("pause_while_recording", false)
         set(v) = prefs.edit { putBoolean("pause_while_recording", v) }
 
+    /** Swiping a notification off the car's list also clears it on the phone (off: the car's list only). */
+    var swipeClearsPhone: Boolean
+        get() = prefs.getBoolean("swipe_clears_phone", false)
+        set(v) = prefs.edit { putBoolean("swipe_clears_phone", v) }
+
     /** Show incoming messages as banners on the car screen. */
     var messageBanners: Boolean
         get() = prefs.getBoolean("message_banners", true)

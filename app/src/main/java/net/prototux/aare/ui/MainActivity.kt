@@ -955,6 +955,7 @@ private fun HeadUnitServerSettings(settings: Settings) {
 private fun MessageSettings(settings: Settings, refresh: Int) {
     val ctx = LocalContext.current
     var banners by remember { mutableStateOf(settings.messageBanners) }
+    var swipeClears by remember { mutableStateOf(settings.swipeClearsPhone) }
     var groups by remember { mutableStateOf(settings.groupMessages) }
     var aloud by remember { mutableStateOf(settings.readMessagesAloud) }
     var dnd by remember { mutableStateOf(settings.dndWhileDriving) }
@@ -969,6 +970,7 @@ private fun MessageSettings(settings: Settings, refresh: Int) {
             ctx.startSafely(Intent(AndroidSettings.ACTION_NOTIFICATION_LISTENER_SETTINGS), appDetails(ctx))
         }
         Toggle(stringResource(R.string.msg_toggle_banners_title), stringResource(R.string.msg_toggle_banners_subtitle), banners) { banners = it; settings.messageBanners = it }
+        Toggle(stringResource(R.string.msg_toggle_swipe_clears_phone_title), stringResource(R.string.msg_toggle_swipe_clears_phone_subtitle), swipeClears) { swipeClears = it; settings.swipeClearsPhone = it }
         Toggle(stringResource(R.string.msg_toggle_group_title), stringResource(R.string.msg_toggle_group_subtitle), groups) { groups = it; settings.groupMessages = it }
         Toggle(stringResource(R.string.msg_toggle_read_aloud_title), stringResource(R.string.msg_toggle_read_aloud_subtitle), aloud) { aloud = it; settings.readMessagesAloud = it }
         // Which apps' messages show in the car: all of them until one is switched off.

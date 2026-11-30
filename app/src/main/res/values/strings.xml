@@ -478,6 +478,8 @@
     <string name="msg_settings_title">Messages</string>
     <string name="msg_page_subtitle">Banners and reading aloud</string>
     <string name="msg_check_notification_access_subtitle">Needed to see messages in the car</string>
+    <string name="msg_toggle_swipe_clears_phone_title">Swiping also clears it on the phone</string>
+    <string name="msg_toggle_swipe_clears_phone_subtitle">A notification swiped off the car screen\'s list is cleared on the phone too. Off: only the car\'s list.</string>
     <string name="msg_toggle_banners_title">Show message notifications</string>
     <string name="msg_toggle_banners_subtitle">A banner on the car screen for each new message</string>
     <string name="msg_toggle_group_title">Group messages</string>
