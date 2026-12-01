@@ -107,8 +107,9 @@ internal fun NotificationBell(ui: CarUiState, withClock: Boolean = false, horizo
             Clock()
             BellIcon(ui)
         }
-        // A tinted pill, so the time and the bell read as one button and its press shows on all of it.
-        val m = Modifier.clip(shape).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+        // Highlighted like the rail's apps while the notifications are open; plain otherwise.
+        val open = ui.apps.firstOrNull { it.kind == CarAppKind.NOTIFICATIONS }?.let { ui.screen == CarScreen.App(it.id) } == true
+        val m = Modifier.clip(shape).background(if (open) MaterialTheme.colorScheme.primaryContainer else androidx.compose.ui.graphics.Color.Transparent)
             .carClickable(shape, onClick = onClick).padding(horizontal = 10.dp, vertical = 6.dp)
         if (horizontal) androidx.compose.foundation.layout.Row(m, verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp)) { content() }
