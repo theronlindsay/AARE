@@ -115,6 +115,7 @@ class CarNotificationListener : NotificationListenerService() {
 
     override fun onNotificationRemoved(sbn: StatusBarNotification) {
         _changes.update { it + 1 }
+        removed?.invoke(sbn.key)
         if (sbn.key == callerKey) { callerKey = null; _caller.value = null }
         if (sbn.key == _guidance.value?.key) refreshGuidance()
     }
@@ -443,6 +444,9 @@ class CarNotificationListener : NotificationListenerService() {
 
         /** Set by the car session while connected; called on the main thread. */
         @Volatile var sink: ((Message) -> Unit)? = null
+
+        /** A phone notification was cleared (its key); set by the car session while connected, main thread. */
+        @Volatile var removed: ((String) -> Unit)? = null
 
         private val _guidance = MutableStateFlow<PhoneGuidance?>(null)
         /** Turn-by-turn from a navigation app running on the phone (Google Maps, Waze…). */

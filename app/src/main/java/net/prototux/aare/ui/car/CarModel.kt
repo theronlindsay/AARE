@@ -69,6 +69,8 @@ class CarNotice(
     val open: (() -> Unit)? = null,
     /** Swiped off the notification centre: what else that does (e.g. clearing it on the phone too). */
     val dismissed: (() -> Unit)? = null,
+    /** The phone notification this comes from: cleared there, it leaves the car's list too. */
+    val phoneKey: String? = null,
 )
 
 /** Head-unit geometry: the drawable area inside the video margins, and the rail side. */
