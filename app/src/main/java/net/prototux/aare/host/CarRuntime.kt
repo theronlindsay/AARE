@@ -899,9 +899,14 @@ class CarRuntime(
             if (settings.swipeClearsPhone) runCatching { net.prototux.aare.notify.CarNotificationListener.instance?.cancelNotification(key) }
             Unit
         } }
-        ui.history.add(0, CarNotice("h${++noticeSeq}", title, text, icon, actions, open = open, dismissed = dismissed))
+        ui.history.add(0, CarNotice("h${++noticeSeq}", title, text, icon, actions, open = open, dismissed = dismissed, phoneKey = phoneKey))
         while (ui.history.size > 30) ui.history.removeAt(ui.history.lastIndex)
         if ((ui.screen as? CarScreen.App)?.appId != NOTIFICATIONS_ID) ui.unseen++
+    }
+
+    /** The phone's notification [phoneKey] was cleared (on the phone, or by its app): off the car's list too. */
+    fun forget(phoneKey: String) {
+        ui.history.removeAll { it.phoneKey == phoneKey }
     }
 
     fun notice(title: String, text: String, icon: Bitmap? = null, durationMs: Long = 4_000, actions: List<Pair<String, () -> Unit>> = emptyList(), message: Boolean = false, open: (() -> Unit)? = null) {
