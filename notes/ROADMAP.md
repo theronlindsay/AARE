@@ -135,3 +135,4 @@ PR branches are cut from upstream `main` per feature; this file stays on
 - Voice search: untested (Lapin server not set up).
 - Ungoogled Maps is 26.47 → confirms the poe/pqg lookup bug in nl-morphe-patches.
 - Swipe: setting "Swiping also clears it on the phone", default off (car list only).
+- Request: clearing on the phone clears the car list → feat/swipe-notifications (always on).
